@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1524"/>
+      <stop offset="65%" stop-color="#182b3a"/>
+      <stop offset="100%" stop-color="#2c3e4c"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffe6a3" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="windowWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffdfa0"/>
+      <stop offset="100%" stop-color="#e89943"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <!-- Snow hills -->
+  <path d="M0 320 Q180 285 350 315 T640 295 L640 400 L0 400 Z" fill="#172634"/>
+  <path d="M0 345 Q220 315 430 340 T640 330 L640 400 L0 400 Z" fill="#203344"/>
+  <!-- Cozy shop silhouette -->
+  <rect x="120" y="185" width="210" height="155" rx="6" fill="#121d28"/>
+  <path d="M108 190 L225 140 L342 190 Z" fill="#1a2a38"/>
+  <path d="M108 190 Q225 182 342 190" stroke="#dce8f2" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Warm glowing shop window -->
+  <rect x="150" y="218" width="150" height="86" rx="6" fill="url(#windowWarm)"/>
+  <line x1="200" y1="218" x2="200" y2="304" stroke="#121d28" stroke-width="4"/>
+  <line x1="250" y1="218" x2="250" y2="304" stroke="#121d28" stroke-width="4"/>
+  <line x1="150" y1="262" x2="300" y2="262" stroke="#121d28" stroke-width="4"/>
+  <!-- Mini pine inside window -->
+  <polygon points="225,232 208,265 242,265" fill="#1f5c3a"/>
+  <polygon points="225,248 202,288 248,288" fill="#17492d"/>
+  <circle cx="225" cy="230" r="3.5" fill="#fff5cc"/>
+  <!-- Vintage street lamp -->
+  <circle cx="468" cy="182" r="95" fill="url(#lampGlow)"/>
+  <rect x="465" y="185" width="6" height="160" fill="#101820"/>
+  <polygon points="454,185 482,185 476,162 460,162" fill="#fff0c2"/>
+  <path d="M448 162 L488 162 L468 148 Z" fill="#101820"/>
+  <!-- Falling snow -->
+  <g fill="#ffffff" opacity="0.82">
+    <circle cx="85" cy="70" r="2.2"/><circle cx="165" cy="48" r="1.6"/><circle cx="265" cy="88" r="2.5"/>
+    <circle cx="370" cy="60" r="1.8"/><circle cx="515" cy="72" r="2.4"/><circle cx="570" cy="128" r="1.7"/>
+    <circle cx="410" cy="135" r="2.1"/><circle cx="95" cy="155" r="1.9"/><circle cx="320" cy="125" r="1.5"/>
+    <circle cx="535" cy="240" r="2.3"/><circle cx="395" cy="260" r="1.8"/><circle cx="65" cy="275" r="2.0"/>
+  </g>
+</svg>

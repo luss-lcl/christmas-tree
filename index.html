@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="用漫天星尘与几行小诗，为你种下一棵温暖的冬日圣诞树。" />
+  <meta name="theme-color" content="#05080d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>给你的冬日来信 · Merry Christmas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,6 39,24 58,24 43,36 48,55 32,44 16,55 21,36 6,24 25,24' fill='%23ffd88a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <!-- 远景极光、闪烁星海、圣诞老人驯鹿远影与冬夜雪山层 -->
+  <div id="sky-backdrop" aria-hidden="true">
+    <canvas id="aurora-canvas"></canvas>
+    <div class="horizon-glow"></div>
+    <svg id="mountain-svg" viewBox="0 0 1600 420" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ridgeBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#132528" />
+          <stop offset="100%" stop-color="#060b10" />
+        </linearGradient>
+        <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b161c" />
+          <stop offset="100%" stop-color="#03060a" />
+        </linearGradient>
+      </defs>
+      <!-- 远山层 -->
+      <path d="M0,330 L110,268 L215,302 L355,224 L475,286 L615,238 L740,295 L885,216 L1035,284 L1175,232 L1315,288 L1465,242 L1600,298 L1600,420 L0,420 Z" fill="url(#ridgeBack)" opacity="0.88" />
+      <!-- 雪线微光 -->
+      <path d="M110,268 L150,282 M355,224 L402,250 M615,238 L658,258 M885,216 L938,242 M1175,232 L1220,252 M1465,242 L1508,260" stroke="rgba(235, 244, 255, 0.16)" stroke-width="2" fill="none" stroke-linecap="round" />
+      <!-- 近山剪影 -->
+      <path d="M0,362 L145,312 L290,350 L440,292 L595,346 L765,318 L925,352 L1095,296 L1260,348 L1430,308 L1600,354 L1600,420 L0,420 Z" fill="url(#ridgeFront)" />
+    </svg>
+  </div>
+
+  <!-- 3D WebGL 星尘圣诞树主画布 -->
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- 2D 矢量交互提示、手绘箭头与星尘花体字画布 -->
+  <canvas id="overlay-canvas"></canvas>
+
+  <!-- 左上/左侧 noel.js 诗意代码面板 -->
+  <aside id="code-panel" class="is-hidden" aria-label="noel.js 诗意代码">
+    <button id="code-header" type="button" title="展开或收起代码">
+      <span class="code-filename">noel.js</span>
+      <span class="code-rule"></span>
+      <span class="code-toggle-label" id="code-toggle-label">收起</span>
+    </button>
+    <div id="code-body">
+      <div id="code-lines"></div>
+    </div>
+  </aside>
+
+  <!-- 右上角极简控制栏（还原原视频右上角开关） -->
+  <header id="top-controls" class="is-hidden">
+    <button id="music-btn" class="top-link-btn" type="button">开启音乐</button>
+    <button id="replay-btn" class="top-link-btn" type="button">重播生长</button>
+  </header>
+
+  <!-- 右侧/上方花体祝福副标题补充 -->
+  <div id="greeting-sub" class="is-hidden" aria-live="polite"></div>
+
+  <!-- 底部轻交互引导与挂件漫游入口 -->
+  <div id="bottom-hud" class="is-hidden">
+    <div id="gesture-hint">滑动旋转 · 缩放视角 · 轻触发光挂件与树顶星</div>
+    <div class="hud-actions">
+      <button id="tour-ornament-btn" class="pill-btn" type="button">
+        <span class="pill-dot"></span>
+        <span id="tour-ornament-text">点亮枝头悄悄话 (0/6)</span>
+      </button>
+      <button id="reopen-letter-btn" class="pill-btn pill-gold is-hidden" type="button">
+        ✦ 展开冬日来信
+      </button>
+      <button id="reform-tree-btn" class="pill-btn is-hidden" type="button">
+        ↻ 重聚圣诞树
+      </button>
+    </div>
+  </div>
+
+  <!-- 树上挂件：毛玻璃回忆/悄悄话小卡片 -->
+  <section id="ornament-card" class="glass-card is-hidden" role="dialog" aria-labelledby="card-title">
+    <button id="card-close-btn" class="icon-close-btn" type="button" aria-label="关闭卡片">×</button>
+    <div id="card-image-wrap" class="card-image-wrap is-hidden">
+      <img id="card-image" src="" alt="冬日记忆配图" loading="lazy" />
+    </div>
+    <div class="card-meta">
+      <span id="card-date" class="card-tag"></span>
+      <span id="card-index" class="card-counter">1 / 6</span>
+    </div>
+    <h3 id="card-title" class="card-title"></h3>
+    <p id="card-text" class="card-text"></p>
+    <div class="card-nav">
+      <button id="card-prev-btn" class="nav-link-btn" type="button">‹ 上一枚挂件</button>
+      <button id="card-next-btn" class="nav-link-btn" type="button">下一枚挂件 ›</button>
+    </div>
+  </section>
+
+  <!-- 树顶星终极彩蛋：冬日圣诞长信弹窗 -->
+  <div id="letter-backdrop" class="letter-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="letter-salutation">
+    <article class="letter-sheet">
+      <div class="letter-corner tl"></div>
+      <div class="letter-corner tr"></div>
+      <div class="letter-corner bl"></div>
+      <div class="letter-corner br"></div>
+
+      <div id="letter-tag" class="letter-tag">WINTER LETTER · 冬日来信</div>
+      <h2 id="letter-salutation" class="letter-salutation"></h2>
+      <div id="letter-paragraphs" class="letter-paragraphs"></div>
+      <div class="letter-footer">
+        <div id="letter-closing" class="letter-closing"></div>
+        <div id="letter-signature" class="letter-signature"></div>
+      </div>
+
+      <div class="letter-actions">
+        <button id="letter-peek-btn" class="letter-secondary-btn" type="button">先看漫天星轨</button>
+        <button id="letter-close-btn" class="letter-primary-btn" type="button">合上信笺 · 重聚星光</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- 第一屏：飘雪微光引导与可选暗语解锁层 -->
+  <div id="opening-gate">
+    <div class="gate-content">
+      <div class="ignite-orb-wrap" id="ignite-trigger" role="button" tabindex="0" aria-label="点亮平安夜">
+        <span class="orb-ring ring-1"></span>
+        <span class="orb-ring ring-2"></span>
+        <span class="orb-core"></span>
+      </div>
+      <p id="gate-year" class="gate-year">2026 · WINTER</p>
+      <h1 id="gate-subtitle" class="gate-subtitle">A Winter Pine Compiled From Stardust</h1>
+
+      <!-- 访客名字输入区 -->
+      <div id="name-box" class="name-box">
+        <label id="visitor-name-label" for="visitor-name-input" class="gate-input-label">
+          在星尘亮起之前，请问该怎么称呼你？
+        </label>
+        <input
+          id="visitor-name-input"
+          class="gate-text-input"
+          type="text"
+          maxlength="24"
+          autocomplete="name"
+          enterkeyhint="done"
+          placeholder="写下你的名字或昵称"
+        />
+        <p id="name-error" class="passcode-error" aria-live="assertive"></p>
+      </div>
+
+      <!-- 可选暗语输入框（默认关闭） -->
+      <div id="passcode-box" class="passcode-box is-hidden">
+        <label id="passcode-label" for="passcode-input" class="passcode-label"></label>
+        <div class="passcode-row">
+          <input id="passcode-input" type="text" autocomplete="off" />
+          <button id="passcode-submit" type="button">点亮</button>
+        </div>
+        <p id="passcode-error" class="passcode-error" aria-live="assertive"></p>
+      </div>
+
+      <button id="gate-prompt-btn" class="gate-prompt-btn" type="button">
+        点亮属于你的平安夜
+      </button>
+    </div>
+  </div>
+
+  <script src="content.js?v=4"></script>
+  <script src="audio.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

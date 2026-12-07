@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16141c"/>
+      <stop offset="100%" stop-color="#2b211e"/>
+    </linearGradient>
+    <radialGradient id="warmLight" cx="0.5" cy="0.55" r="0.55">
+      <stop offset="0%" stop-color="#ffcf87" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ffcf87" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="320" cy="220" r="210" fill="url(#warmLight)"/>
+  <!-- Wooden table -->
+  <rect x="0" y="295" width="640" height="105" fill="#241914"/>
+  <line x1="0" y1="295" x2="640" y2="295" stroke="#4a3529" stroke-width="2"/>
+  <!-- Bokeh fairy lights -->
+  <g opacity="0.55">
+    <circle cx="110" cy="95" r="14" fill="#ffd27d"/><circle cx="195" cy="68" r="9" fill="#ff9e6d"/>
+    <circle cx="465" cy="82" r="16" fill="#ffe3a3"/><circle cx="540" cy="130" r="11" fill="#ffb86c"/>
+    <circle cx="290" cy="75" r="7" fill="#fff0c7"/><circle cx="385" cy="108" r="10" fill="#ffd27d"/>
+  </g>
+  <!-- Ceramic mug -->
+  <ellipse cx="315" cy="295" rx="76" ry="12" fill="#140d0a" opacity="0.65"/>
+  <path d="M368 205 C404 205 404 265 368 265" fill="none" stroke="#e8dccb" stroke-width="12" stroke-linecap="round"/>
+  <rect x="252" y="185" width="122" height="106" rx="18" fill="#efe5d6"/>
+  <ellipse cx="313" cy="190" rx="56" ry="12" fill="#6f432a"/>
+  <!-- Pine sprig beside mug -->
+  <path d="M175 305 Q215 292 252 302" stroke="#2d6a4f" stroke-width="4" fill="none"/>
+  <path d="M190 299 L178 286 M205 297 L195 283 M222 297 L214 284 M195 301 L184 313 M214 299 L204 312" stroke="#40916c" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="235" cy="296" r="5" fill="#d62828"/><circle cx="244" cy="303" r="4.5" fill="#e63946"/>
+  <!-- Rising steam -->
+  <path d="M295 162 Q283 138 298 116 T295 74" fill="none" stroke="#fff5e4" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <path d="M326 168 Q340 144 324 122 T330 82" fill="none" stroke="#fff5e4" stroke-width="2.5" stroke-linecap="round" opacity="0.38"/>
+</svg>
