@@ -56,3 +56,4 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d /Users/luss/Documents/Trivia/chr
 ### 方案 B：Netlify Drop（拖拽即上线）
 1. 登录 [app.netlify.com/drop](https://app.netlify.com/drop)。
 2. 直接将 `christmas-tree` 文件夹拖入网页虚线框中，几秒钟即生成 `https://xxxx.netlify.app` 链接（可在 Site configuration 中自定义子域名前缀）。
+或者其他方式可以自行探索
