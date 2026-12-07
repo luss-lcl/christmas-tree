@@ -1,4 +1,4 @@
-# 🎄 专属 3D 星尘圣诞树 · 修改与免费上线指南
+# 专属 3D 星尘圣诞树 · 修改与免费上线指南
 
 这是一个**零外部 CDN 依赖、免打包编译**的纯静态 3D 圣诞树网页作品，专为**国内手机微信直连打开**与**电脑横屏观赏**双端优化。
 
@@ -6,11 +6,15 @@
 
 ## 1. 本地预览方法
 
-在终端运行以下命令启动本地预览服务：
+将本仓库克隆（或下载 ZIP 解压）到本地后，在终端进入项目目录并启动本地预览服务：
 
 ```bash
-python3 -m http.server 8765 --bind 127.0.0.1 -d /Users/luss/Documents/Trivia/christmas-tree
+git clone https://github.com/luss-lcl/christmas-tree.git
+cd christmas-tree
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
+
+*(注：如果是直接下载 ZIP 压缩包解压，在终端 `cd` 进入解压后的文件夹运行最后一行即可；Windows 系统若提示找不到 `python3`，将其换成 `python -m http.server 8765 --bind 127.0.0.1`。)*
 
 然后在浏览器访问：`http://127.0.0.1:8765`
 
@@ -50,10 +54,9 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d /Users/luss/Documents/Trivia/chr
 1. 注册/登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
 2. 左侧菜单点击 **Workers & Pages** → 点击 **Create** → 选择 **Pages** 标签页 → 点击 **Upload assets（直接上传静态资源）**。
 3. 给项目起个英文名（比如 `winter-pine-2026`，这会成为你的专属链接前缀 `https://winter-pine-2026.pages.dev`）。
-4. 把电脑上的 `/Users/luss/Documents/Trivia/christmas-tree` **整个文件夹拖进去**，点击 **Deploy site**。
+4. 把电脑上的 `christmas-tree` **整个文件夹拖进去**，点击 **Deploy site**。
 5. 等待约 10 秒即可拿到 `https://xxxx.pages.dev` 链接！直接把链接发给对方微信，或生成二维码印在实体贺卡上即可。
 
 ### 方案 B：Netlify Drop（拖拽即上线）
 1. 登录 [app.netlify.com/drop](https://app.netlify.com/drop)。
 2. 直接将 `christmas-tree` 文件夹拖入网页虚线框中，几秒钟即生成 `https://xxxx.netlify.app` 链接（可在 Site configuration 中自定义子域名前缀）。
-或者其他方式可以自行探索
